@@ -300,21 +300,18 @@
                        <!-- Expandable Full Discovery Project Description -->
                         <div id="discovery-project-desc" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-6 text-slate-600 leading-relaxed">
                             <div>
-                                <h5 class="text-lg font-bold text-gt-navy mb-2">The Idea</h5>
                                 <p>
                                     For my ECE 1100 Discovery Project, I set out to build an interactive embedded graphics and audio system using an ESP32 microcontroller, a serial LCD screen, a directional joystick, and a buzzer. The goal was to give the user real-time control over a square on the display while enforcing screen boundaries and triggering an audible tone whenever the square collides with a wall. Although simple in concept, building a self-contained interactive system from scratch requires coordinating hardware wiring, serial display communication, digital input polling, coordinate geometry, and synchronized audio output—making it an ideal hands-on project to bridge circuit design with embedded programming.
                                 </p>
                             </div>
 
                             <div>
-                                <h5 class="text-lg font-bold text-gt-navy mb-2">The Process &amp; Progress</h5>
                                 <p>
                                     I approached the project in two stages: hardware integration and firmware development. First, I wired the ESP32 on a breadboard to the LCD module, a 4-way directional joystick, and a buzzer, carefully verifying pinouts and voltage levels before applying power. Once the display initialized reliably, I moved to firmware. I configured the joystick pins with internal pull-down resistors, initialized the Goldelox serial display library, and wrote a control loop that reads directional inputs and updates the square's (x, y) coordinates. On each loop, the ESP32 checks whether the square has reached any of the four screen borders, clamps its position to keep it on-screen, and triggers a non-blocking audio tone on impact. I also added state tracking so holding the joystick against a wall produces one clean beep rather than nonstop stuttering. By the end of the semester, I completed a fully functional, responsive demo with synchronized visual and audio feedback.
                                 </p>
                             </div>
 
                             <div>
-                                <h5 class="text-lg font-bold text-gt-navy mb-2">Successes &amp; Roadblocks</h5>
                                 <p>
                                     Getting from a bare breadboard to a working multi-peripheral demo required methodical troubleshooting. The biggest hardware setback was dealing with damaged USB ports on the ESP32, which disrupted code uploads and made serial debugging unpredictable. Working around faulty connections forced me to isolate whether errors were coming from my firmware, the cable, or the board's physical port. On the circuit side, wiring the LCD alongside the joystick and buzzer required strict attention to power and ground isolation—a single misplaced jumper wire risked shorting out the display. Double-checking continuity and pinouts before powering up paid off: every component survived intact, and overcoming the upload issues resulted in a stable, responsive build.
                                 </p>
@@ -330,7 +327,6 @@
                             </div>
 
                             <div>
-                                <h5 class="text-lg font-bold text-gt-navy mb-2">Final Thoughts &amp; Next Steps</h5>
                                 <p>
                                     Completing this project directly reinforced my decision to pursue the <strong class="text-slate-800">Circuit Technology</strong> thread. Working directly with physical hardware, troubleshooting real-world electrical constraints, and seeing user input immediately drive both a display and audio output confirmed that I enjoy the intersection of circuits and embedded systems. Looking ahead, I plan to expand this platform by adding interactive game mechanics—such as on-screen obstacles or a simple maze—and eventually consolidating the breadboard prototype onto a compact custom PCB.
                                 </p>
