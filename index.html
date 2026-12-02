@@ -280,7 +280,7 @@
                         </div>
 
                         <p class="text-slate-600 mb-6 leading-relaxed">
-                            A standalone embedded graphics build using an ESP32 microcontroller to drive an LCD display with real-time boundary-collision detection and animated square rendering.
+                            A standalone embedded graphics build using an ESP32 microcontroller to drive an LCD display with real-time boundary-collision detection and audio feedback.
                         </p>
 
                         <!-- Toggle Button -->
@@ -297,34 +297,34 @@
                             </button>
                         </div>
 
-                        <!-- Expandable Full Discovery Project Description -->
+                       <!-- Expandable Full Discovery Project Description -->
                         <div id="discovery-project-desc" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-6 text-slate-600 leading-relaxed">
                             <div>
                                 <h5 class="text-lg font-bold text-gt-navy mb-2">The Idea</h5>
                                 <p>
-                                    For my ECE 1100 Discovery Project, I set out to build an embedded graphics system using an ESP32 microcontroller and an LCD screen. The goal was to program a moving square that continuously travels across the display and rebounds cleanly whenever it hits one of the four screen borders. While simple in concept, building a self-contained display driver from scratch requires coordinating hardware wiring, serial communication, display coordinate geometry, and real-time collision logic—making it an ideal hands-on project to bridge introductory circuit design with embedded programming.
+                                    For my ECE 1100 Discovery Project, I set out to build an interactive embedded graphics and audio system using an ESP32 microcontroller, a serial LCD screen, a directional joystick, and a buzzer. The goal was to give the user real-time control over a square on the display while enforcing screen boundaries and triggering an audible tone whenever the square collides with a wall. Although simple in concept, building a self-contained interactive system from scratch requires coordinating hardware wiring, serial display communication, digital input polling, coordinate geometry, and synchronized audio output—making it an ideal hands-on project to bridge circuit design with embedded programming.
                                 </p>
                             </div>
 
                             <div>
                                 <h5 class="text-lg font-bold text-gt-navy mb-2">The Process &amp; Progress</h5>
                                 <p>
-                                    I approached the project in two stages: hardware integration and firmware development. First, I mapped out the power, ground, and communication pins between the ESP32 and the LCD module, carefully double-checking voltage levels and pinouts before applying power. Once the display powered on reliably, I shifted to writing the microcontroller code. I initialized the LCD library, tested basic shape rendering, and built an animation loop that tracks the square's (x, y) coordinates and velocity vectors. On each frame, the ESP32 erases the previous position, updates the coordinates, checks whether the square's edges have reached the screen boundaries, and inverts the corresponding velocity axis to produce a clean bounce. By the end of the semester, I completed a fully functional, smooth-running boundary animation on the hardware.
+                                    I approached the project in two stages: hardware integration and firmware development. First, I wired the ESP32 on a breadboard to the LCD module, a 4-way directional joystick, and a buzzer, carefully verifying pinouts and voltage levels before applying power. Once the display initialized reliably, I moved to firmware. I configured the joystick pins with internal pull-down resistors, initialized the Goldelox serial display library, and wrote a control loop that reads directional inputs and updates the square's (x, y) coordinates. On each loop, the ESP32 checks whether the square has reached any of the four screen borders, clamps its position to keep it on-screen, and triggers a non-blocking audio tone on impact. I also added state tracking so holding the joystick against a wall produces one clean beep rather than nonstop stuttering. By the end of the semester, I completed a fully functional, responsive demo with synchronized visual and audio feedback.
                                 </p>
                             </div>
 
                             <div>
                                 <h5 class="text-lg font-bold text-gt-navy mb-2">Successes &amp; Roadblocks</h5>
                                 <p>
-                                    Like most hardware projects, getting from a breadboard to a working demo involved real troubleshooting. The biggest hardware setback was dealing with damaged USB ports on the ESP32, which disrupted code uploads and made serial debugging unpredictable. Working around faulty connections forced me to isolate whether errors were coming from my firmware, the USB cable, or the board's physical port. On the circuit side, wiring the LCD required strict attention to power and ground isolation—a single misplaced jumper wire risked shorting out the display. Taking the time to verify continuity and double-check every pin before powering up paid off: the LCD survived intact, and overcoming the upload issues resulted in a stable, responsive build.
+                                    Getting from a bare breadboard to a working multi-peripheral demo required methodical troubleshooting. The biggest hardware setback was dealing with damaged USB ports on the ESP32, which disrupted code uploads and made serial debugging unpredictable. Working around faulty connections forced me to isolate whether errors were coming from my firmware, the cable, or the board's physical port. On the circuit side, wiring the LCD alongside the joystick and buzzer required strict attention to power and ground isolation—a single misplaced jumper wire risked shorting out the display. Double-checking continuity and pinouts before powering up paid off: every component survived intact, and overcoming the upload issues resulted in a stable, responsive build.
                                 </p>
                             </div>
 
                             <div>
                                 <h5 class="text-lg font-bold text-gt-navy mb-2">ECE Skills Gained</h5>
                                 <ul class="list-disc list-inside space-y-2 ml-2">
-                                    <li><strong class="text-slate-800">Circuit Wiring &amp; Hardware Safety:</strong> Reading pinout diagrams, routing power and data lines cleanly, and preventing short circuits on sensitive components.</li>
-                                    <li><strong class="text-slate-800">Microcontroller Programming:</strong> Configuring an ESP32, interfacing with an external display library, and writing real-time state updates and boundary-collision logic.</li>
+                                    <li><strong class="text-slate-800">Circuit Wiring &amp; Hardware Safety:</strong> Reading pinout diagrams, routing power, ground, and signal lines cleanly across multiple peripherals, and preventing short circuits on sensitive components.</li>
+                                    <li><strong class="text-slate-800">Microcontroller Programming &amp; Interfacing:</strong> Configuring an ESP32, driving a serial LCD, polling digital joystick inputs with pull-down resistors, and generating wall-collision audio tones with clean state-change logic.</li>
                                     <li><strong class="text-slate-800">Hardware Debugging:</strong> Systematically isolating physical connection faults (such as damaged USB ports) from firmware bugs.</li>
                                 </ul>
                             </div>
@@ -332,12 +332,10 @@
                             <div>
                                 <h5 class="text-lg font-bold text-gt-navy mb-2">Final Thoughts &amp; Next Steps</h5>
                                 <p>
-                                    Completing this project directly reinforced my decision to pursue the <strong class="text-slate-800">Circuit Technology</strong> thread. Working directly with physical hardware, troubleshooting real-world electrical constraints, and seeing code immediately drive a physical display confirmed that I enjoy the intersection of circuits and embedded systems. Next, I plan to expand the project by wiring a speaker to the ESP32 so that every border collision triggers a distinct audio tone, adding synchronized sound output to the visual feedback.
+                                    Completing this project directly reinforced my decision to pursue the <strong class="text-slate-800">Circuit Technology</strong> thread. Working directly with physical hardware, troubleshooting real-world electrical constraints, and seeing user input immediately drive both a display and audio output confirmed that I enjoy the intersection of circuits and embedded systems. Looking ahead, I plan to expand this platform by adding interactive game mechanics—such as on-screen obstacles or a simple maze—and eventually consolidating the breadboard prototype onto a compact custom PCB.
                                 </p>
                             </div>
                         </div>
-                    </div>
-                </div>
                 
                 <!-- Project 1: ECSE 2920 Tool Bench -->
                 <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mb-8 hover:shadow-md transition-shadow">
